@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#18243b">
+  <title>Pixel Cat Tamagotchi</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <main class="game">
+    <header class="topbar">
+      <div class="identity">
+        <div class="avatar" aria-hidden="true">🐱</div>
+        <div><h1 id="petName">Мурзик</h1><p>Ур. <span id="level">1</span> · Котёнок</p></div>
+        <button class="edit-name" id="rename" aria-label="Изменить имя">✎</button>
+      </div>
+      <div class="coins">🐾 <span id="coins">100</span></div>
+    </header>
+
+    <section class="stats" aria-label="Состояние питомца">
+      <div class="stat"><span>❤️</span><b>Сытость</b><div class="meter"><i id="hungerBar"></i></div><strong id="hunger">85%</strong></div>
+      <div class="stat"><span>🙂</span><b>Настроение</b><div class="meter"><i id="moodBar"></i></div><strong id="mood">90%</strong></div>
+      <div class="stat"><span>⚡</span><b>Энергия</b><div class="meter"><i id="energyBar"></i></div><strong id="energy">70%</strong></div>
+      <div class="stat"><span>💧</span><b>Чистота</b><div class="meter"><i id="cleanBar"></i></div><strong id="clean">95%</strong></div>
+    </section>
+
+    <section class="scene">
+      <div class="window"><div class="sun"></div><div class="cloud"></div><div class="hill"></div></div>
+      <div class="plant">🌿</div>
+      <div class="cat-house">🐾<small>ДОМИК</small></div>
+      <div class="rug"></div>
+      <div class="speech" id="speech">Привет!<br>Поиграем? <span>🐾</span></div>
+      <div class="cat-wrap" id="catWrap" aria-label="Пиксельный котик">
+        <svg class="cat" viewBox="0 0 160 150" role="img" aria-label="Белый котик с серо-коричневыми пятнами">
+          <g shape-rendering="crispEdges" stroke="#293044" stroke-width="3" stroke-linejoin="round">
+            <!-- tail -->
+            <path d="M111 112 Q143 108 145 83 Q147 66 134 63 Q124 61 124 76 Q126 91 109 92" fill="#82766f"/>
+            <!-- body -->
+            <path d="M48 66 L105 66 Q127 75 129 112 L121 137 L39 137 Q28 119 32 94 Q35 76 48 66Z" fill="#f7eee0"/>
+            <path d="M91 70 Q116 72 124 91 L126 111 Q110 112 101 101 Q94 91 80 88Z" fill="#98877f"/>
+            <path d="M38 111 Q48 103 59 110 L62 136 L39 136Z" fill="#b6a59c"/>
+            <!-- head and ears -->
+            <path d="M32 49 L22 9 L54 28 Q72 18 89 29 L119 9 L115 54 Q122 78 99 88 L48 87 Q24 77 32 49Z" fill="#fff7e9"/>
+            <path d="M30 39 L27 17 L47 31Z" fill="#d9aaa5" stroke="none"/>
+            <path d="M96 31 L114 17 L111 42Z" fill="#d9aaa5" stroke="none"/>
+            <path d="M78 25 Q93 26 100 38 L90 48 L75 42Z" fill="#98877f" stroke="none"/>
+            <!-- face -->
+            <path d="M43 54 Q54 46 64 55" fill="none"/>
+            <path d="M83 55 Q95 46 105 55" fill="none"/>
+            <ellipse cx="55" cy="61" rx="5" ry="8" fill="#293044" stroke="none"/>
+            <ellipse cx="94" cy="61" rx="5" ry="8" fill="#293044" stroke="none"/>
+            <path d="M70 70 L80 70 L75 76Z" fill="#302c35" stroke="none"/>
+            <path d="M75 76 Q70 83 65 79 M75 76 Q81 83 86 79" fill="none" stroke-width="2"/>
+            <!-- paws -->
+            <path d="M42 125 L42 139 M69 125 L69 139 M103 124 L103 139" fill="none" stroke-width="4"/>
+          </g>
+          <g class="blinks"><rect x="48" y="58" width="15" height="5" fill="#293044"/><rect x="87" y="58" width="15" height="5" fill="#293044"/></g>
+        </svg>
+        <div class="shadow"></div>
+      </div>
+      <div class="toy">🧶</div>
+      <div class="floor"></div>
+    </section>
+
+    <p class="message" id="message" aria-live="polite">Мурзик рад тебя видеть!</p>
+    <section class="actions">
+      <button data-action="feed"><span>🥣</span>Кормить</button>
+      <button data-action="play"><span>🎮</span>Играть</button>
+      <button data-action="sleep"><span>🛏️</span>Спать</button>
+      <button data-action="wash"><span>🧽</span>Мыть</button>
+    </section>
+    <footer class="progress">
+      <span>⭐ LEVEL <b id="levelFoot">1</b> · Котёнок · <b id="xp">0</b> XP</span>
+      <div class="xpbar"><i id="xpBar"></i></div>
+    </footer>
+    <p class="hint">Прогресс сохраняется на этом устройстве.</p>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
